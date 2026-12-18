@@ -54,6 +54,31 @@ curl -X POST localhost:8000/api/bookings -H "Authorization: Bearer $TOKEN" \
   -H 'Content-Type: application/json' -d '{"zone_id":91,"quantity":2}'
 ```
 
+## Shell program (`league.sh`)
+
+`league.sh` runs the server and drives the API from the terminal, with output shown as tables.
+
+```bash
+./league.sh setup                                  # create .venv, install dependencies
+./league.sh serve --reload                         # start the API (HOST / PORT env vars)
+./league.sh test                                   # run pytest
+
+./league.sh register fan@example.com Fan password123
+./league.sh login fan@example.com password123      # token saved to ~/.league_token
+./league.sh leagues
+./league.sh teams K2
+./league.sh matches K1 --upcoming --limit 5        # also --team ID, --round N
+./league.sh standings K1
+./league.sh match 19                               # seat zones and availability
+./league.sh book 91 2                              # zone 91, 2 tickets
+./league.sh bookings
+./league.sh cancel K1-1A2B3C4D
+./league.sh logout
+```
+
+Set `LEAGUE_API` to point at another server (default `http://localhost:8000`), `LEAGUE_TOKEN_FILE`
+to store the token elsewhere, and `RAW=1` to print raw JSON instead of tables.
+
 ## API overview
 
 | Method | Path | Description |
